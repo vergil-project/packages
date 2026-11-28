@@ -5,6 +5,30 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.1.3] - 2026-11-28
+
+### CI
+
+- stop granting actions: read to the security job (#62)
+- read the automation App secrets from the automation environment (#65)
+
+### Chores
+
+- sync the managed files with the released templates (#60)
+- sync the managed files with the released templates (#64)
+- sync the managed files with the released templates (#69)
+- sync the managed files with the released templates (#74)
+- sync the managed files with the released templates (#75)
+
+### Documentation
+
+- describe the secrets: inherit route as built (#72)
+- describe the secrets: inherit route as built in the caller comments (#73)
+
+### Features
+
+- the daily agent audit (#68)
+
 ## [1.1.2] - 2026-11-15
 
 ### Bug fixes
