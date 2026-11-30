@@ -174,8 +174,9 @@ it verifies every asset's build attestation (signed by vergil-actions'
 the apt and dnf metadata and deploys to GitHub Pages. The index is built in
 the Vergil base container image (`prod-base`), which carries `createrepo_c`,
 `rpm`, `dpkg-deb` and `gpg`, so a rebuild installs nothing from Ubuntu's
-mirrors at run time (epic vergil-project/.github#1934). It signs in the
-`index-signing` environment, which only the `develop` branch can use.
+mirrors at run time (epic vergil-project/.github#1934). The workflow signs the
+index in the `index-signing` environment, which only the `develop` branch can
+use.
 
 ## Signing
 
