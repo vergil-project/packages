@@ -171,7 +171,10 @@ minutes, and keeping the previous release means a client reading an index from
 before a release can still download the files it names. Before indexing anything
 it verifies every asset's build attestation (signed by vergil-actions'
 `cd-release.yml` on `main`) and every `.rpm`'s signature, then writes and signs
-the apt and dnf metadata and deploys to GitHub Pages. It signs in the
+the apt and dnf metadata and deploys to GitHub Pages. The index is built in
+the Vergil base container image (`prod-base`), which carries `createrepo_c`,
+`rpm`, `dpkg-deb` and `gpg`, so a rebuild installs nothing from Ubuntu's
+mirrors at run time (epic vergil-project/.github#1934). It signs in the
 `index-signing` environment, which only the `develop` branch can use.
 
 ## Signing
@@ -184,7 +187,9 @@ Two signing steps use the repository key, each in its own GitHub environment:
   secrets to that workflow within vergil-project.
 - **Package signing.** The `vergil-archive-keyring` release itself is signed by
   `cd-release.yml`'s package-sign job in the `package-signing` environment,
-  which only `main` can use. `cd.yml` passes `secrets: inherit` the same way.
+  which only `main` can use. That job runs in the same Vergil base container
+  image (`prod-base`) as the index build. `cd.yml` passes `secrets: inherit`
+  the same way.
 
 ## Adding a product
 
